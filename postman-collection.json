@@ -1,0 +1,191 @@
+{
+  "info": {
+    "name": "Mail Workflow Pharmacovigilance API",
+    "description": "API collection for testing the Mail Workflow application",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:8080",
+      "type": "string"
+    },
+    {
+      "key": "workflowItemId",
+      "value": "1",
+      "type": "string"
+    }
+  ],
+  "item": [
+    {
+      "name": "Workflow Items",
+      "item": [
+        {
+          "name": "Get All Workflow Items",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/workflow",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "workflow"]
+            }
+          }
+        },
+        {
+          "name": "Get Workflow Item by ID",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/workflow/{{workflowItemId}}",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "workflow", "{{workflowItemId}}"]
+            }
+          }
+        },
+        {
+          "name": "Get Workflow Items by Status - NEW",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/workflow/status/NEW",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "workflow", "status", "NEW"]
+            }
+          }
+        },
+        {
+          "name": "Get Critical Workflow Items",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/workflow/critical",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "workflow", "critical"]
+            }
+          }
+        },
+        {
+          "name": "Get Workflow Items by Assigned User",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/workflow/assigned/john.doe@example.com",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "workflow", "assigned", "john.doe@example.com"]
+            }
+          }
+        },
+        {
+          "name": "Update Workflow Status",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"status\": \"IN_REVIEW\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/workflow/{{workflowItemId}}/status",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "workflow", "{{workflowItemId}}", "status"]
+            }
+          }
+        },
+        {
+          "name": "Assign Workflow Item",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"assignedTo\": \"john.doe@example.com\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/workflow/{{workflowItemId}}/assign",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "workflow", "{{workflowItemId}}", "assign"]
+            }
+          }
+        },
+        {
+          "name": "Add Processing Notes",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"notes\": \"Additional investigation required - need to verify patient consent\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/workflow/{{workflowItemId}}/notes",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "workflow", "{{workflowItemId}}", "notes"]
+            }
+          }
+        },
+        {
+          "name": "Delete Workflow Item",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/workflow/{{workflowItemId}}",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "workflow", "{{workflowItemId}}"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Email Monitoring",
+      "item": [
+        {
+          "name": "Trigger Manual Email Check",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/email-monitor/trigger",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "email-monitor", "trigger"]
+            }
+          }
+        },
+        {
+          "name": "Get Monitoring Status",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/email-monitor/status",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "email-monitor", "status"]
+            }
+          }
+        }
+      ]
+    }
+  ]
+}
+

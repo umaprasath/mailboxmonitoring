@@ -1,0 +1,46 @@
+version: '3.8'
+
+services:
+  postgres:
+    image: postgres:15-alpine
+    container_name: mail-workflow-db
+    environment:
+      POSTGRES_DB: mailworkflow
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    networks:
+      - mail-workflow-network
+
+  app:
+    build: .
+    container_name: mail-workflow-app
+    depends_on:
+      - postgres
+    environment:
+      - SPRING_PROFILES_ACTIVE=prod
+      - DATABASE_URL=jdbc:postgresql://postgres:5432/mailworkflow
+      - DATABASE_USERNAME=postgres
+      - DATABASE_PASSWORD=postgres
+      - EMAIL_HOST=${EMAIL_HOST}
+      - EMAIL_PORT=${EMAIL_PORT}
+      - EMAIL_USERNAME=${EMAIL_USERNAME}
+      - EMAIL_PASSWORD=${EMAIL_PASSWORD}
+      - EMAIL_PROTOCOL=${EMAIL_PROTOCOL:-imaps}
+      - EMAIL_FOLDER=${EMAIL_FOLDER:-INBOX}
+      - EMAIL_POLL_INTERVAL=${EMAIL_POLL_INTERVAL:-60000}
+    ports:
+      - "8080:8080"
+    networks:
+      - mail-workflow-network
+
+volumes:
+  postgres_data:
+
+networks:
+  mail-workflow-network:
+    driver: bridge
+

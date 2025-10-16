@@ -1,0 +1,61 @@
+spring:
+  application:
+    name: mail-workflow-pharmacovigilance
+  
+  datasource:
+    url: jdbc:h2:mem:mailworkflowdb
+    driver-class-name: org.h2.Driver
+    username: sa
+    password: 
+  
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: false
+    properties:
+      hibernate:
+        format_sql: true
+        dialect: org.hibernate.dialect.H2Dialect
+  
+  h2:
+    console:
+      enabled: true
+      path: /h2-console
+
+server:
+  port: 8080
+
+# Email Configuration
+email:
+  host: imap.gmail.com
+  port: 993
+  username: umaprasath.lru@gmail.com
+  password: zxzbeujrclptzmsr
+  protocol: imaps
+  folder: INBOX
+  poll:
+    interval: 60000
+
+# Email Configuration
+# email:
+#   host: ${EMAIL_HOST:imap.gmail.com}
+#   port: ${EMAIL_PORT:993}
+#   username: ${EMAIL_USERNAME:umaprasath.lru@gmail.com}
+#   password: ${EMAIL_PASSWORD:Krishna#12}
+#   protocol: ${EMAIL_PROTOCOL:imaps}
+#   folder: ${EMAIL_FOLDER:INBOX}
+#   poll:
+#     interval: ${EMAIL_POLL_INTERVAL:60000} # 60 seconds
+
+# Logging Configuration
+logging:
+  level:
+    root: INFO
+    com.pharmacovigilance.mailworkflow: DEBUG
+    org.springframework.mail: DEBUG
+  pattern:
+    console: "%d{yyyy-MM-dd HH:mm:ss} - %msg%n"
+    file: "%d{yyyy-MM-dd HH:mm:ss} [%thread] %-5level %logger{36} - %msg%n"
+  file:
+    name: logs/mail-workflow.log
+
